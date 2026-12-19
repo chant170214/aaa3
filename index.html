@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHER GRAND — Real-Time Physical Modeling Piano Synthesizer</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Concert Console Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-crest">AE</div>
+        <div class="brand-text">
+          <h1>AETHER GRAND <span class="badge-model">MODEL D-PHYS</span></h1>
+          <p class="subtitle">Coupled Digital Waveguide · Nonlinear Stulov Hammer · Spruce Modal Soundboard</p>
+        </div>
+      </div>
+
+      <div class="transport-group">
+        <div class="select-group">
+          <label for="preset-select">Instrument Voicing</label>
+          <select id="preset-select" title="Acoustic Piano Preset"></select>
+        </div>
+
+        <div class="select-group">
+          <label for="demo-select">Physics Demo &amp; Repertoire</label>
+          <div class="demo-controls">
+            <select id="demo-select" title="Built-in Demo Piece"></select>
+            <button id="btn-demo-play" class="btn btn-gold" type="button">▶ Play Demo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-actions">
+        <button id="btn-audio-power" class="btn btn-status" type="button">Start Audio Engine</button>
+        <button id="btn-midi" class="btn btn-outline" type="button" title="Connect Web MIDI Controller">Connect MIDI</button>
+        <button id="btn-record" class="btn btn-record" type="button" title="Record Stereo 16-bit WAV">● Record WAV</button>
+        <button id="btn-panic" class="btn btn-danger" type="button" title="All Notes &amp; Resonance Off">Panic</button>
+      </div>
+    </header>
+
+    <!-- Main Physics Lab + Visualizer Workspace -->
+    <main class="workspace">
+      <!-- Left / Center: Real-Time Acoustic Visualizer -->
+      <section class="visualizer-panel">
+        <div class="panel-toolbar">
+          <div class="viz-tabs" role="tablist">
+            <button class="viz-tab active" data-mode="action" type="button">Hammer &amp; String Action</button>
+            <button class="viz-tab" data-mode="harp" type="button">88-String Overstrung Harp</button>
+            <button class="viz-tab" data-mode="spectrum" type="button">Spectrum &amp; Inharmonicity</button>
+          </div>
+          <div class="live-metrics">
+            <span class="metric-chip">Focus: <strong id="metric-note">A4</strong></span>
+            <span class="metric-chip">Voices: <strong id="metric-polyphony">0 / 32</strong></span>
+            <span class="metric-chip">Bridge: <strong id="metric-bridge">-∞ dB</strong></span>
+          </div>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="physics-canvas"></canvas>
+
+          <!-- First-interaction Audio Engine Overlay -->
+          <div id="audio-start-overlay" class="audio-overlay">
+            <div class="overlay-card">
+              <div class="overlay-emblem">𝄞</div>
+              <h2>物理モデリング・グランドピアノ</h2>
+              <p>
+                サンプル音源を一切使用せず、88鍵それぞれの弦の剛性（インハーモニシティ）、
+                非線形フェルトハンマー接触、ブリッジ結合による2段階減衰、響板共振、
+                共鳴弦（Sympathetic Resonance）を <code>AudioWorklet</code> でリアルタイム物理演算します。
+              </p>
+              <button id="btn-start-engine" class="btn btn-gold btn-lg" type="button">
+                音響物理エンジンを起動して演奏する
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Acoustic Voicing & Physics Parameters -->
+      <aside class="physics-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Acoustic Parameters</h2>
+            <p id="preset-subtitle" class="preset-sub">9-foot Steinway-style hall resonance &amp; balanced voicing</p>
+          </div>
+          <button id="btn-reset-params" class="btn btn-xs" type="button">Reset</button>
+        </div>
+        <div id="physics-sliders" class="sliders-list"></div>
+      </aside>
+    </main>
+
+    <!-- Bottom: 88-Key Concert Keyboard & Brass Pedals -->
+    <section class="keyboard-deck">
+      <div class="deck-bar">
+        <div class="deck-hints">
+          <span>Click upper key = <em>pp</em> · key tip = <em>ff</em> · Drag = Glissando</span>
+          <span class="sep">|</span>
+          <span id="octave-indicator">QWERTY: C3</span>
+          <button id="btn-oct-down" class="btn btn-xs" type="button" title="Octave Down (-)">Oct -</button>
+          <button id="btn-oct-up" class="btn btn-xs" type="button" title="Octave Up (=)">Oct +</button>
+        </div>
+        <div class="deck-right-controls">
+          <span class="pedal-tip">Right-click pedal to latch</span>
+          <button id="btn-kbd-view" class="btn btn-xs" type="button">🔍 Zoom Keys</button>
+        </div>
+      </div>
+
+      <div class="piano-bed">
+        <div class="fallboard-felt"></div>
+        <div id="piano-keyboard" class="piano-keyboard"></div>
+      </div>
+
+      <div class="pedal-lyre">
+        <div id="piano-pedals" class="piano-pedals"></div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
